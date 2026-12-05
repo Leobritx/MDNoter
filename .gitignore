@@ -4,6 +4,9 @@
 .obsidian/cache
 .obsidian/plugins/*/data.json
 
+# 配置备份
+.obsidian-backup-*
+
 # OS files
 .DS_Store
 Thumbs.db
