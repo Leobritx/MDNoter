@@ -10,5 +10,6 @@
   "showLineNumber": false,
   "foldHeading": true,
   "foldIndent": true,
-  "showFrontmatter": false
+  "showFrontmatter": false,
+  "readableLineLength": true
 }
