@@ -5,7 +5,7 @@
   "newLinkFormat": "shortest",
   "attachmentFolderPath": "附件",
   "newFileLocation": "folder",
-  "newFileFolderPath": "收件箱",
+  "newFileFolderPath": "_收件箱",
   "spellcheck": false,
   "showLineNumber": false,
   "foldHeading": true,
