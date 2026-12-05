@@ -8,7 +8,7 @@
 /* ---------- 1. 正文排版 ---------- */
 
 body {
-  --file-line-width: 46rem;   /* 阅读区行宽，默认偏窄，46rem 大约 100 多个字符 */
+  --file-line-width: 66rem;   /* 阅读区行宽，默认偏窄，46rem 大约 100 多个字符 */
   --p-spacing: 0.9em;         /* 段落之间的间距 */
   --line-height-normal: 1.65; /* 行高，中文 1.6–1.7 最舒服 */
 }
@@ -143,4 +143,59 @@ body {
 /* 当前打开的文件加一点左侧标记 */
 .nav-file-title.is-active {
   font-weight: 600;
+}
+
+/* ---------- 7. 表格宽度控制 ----------
+   Markdown 表格语法本身没有宽度属性，Obsidian 也不提供拖拽列宽。
+   所以这里用「按笔记切换」的办法：在笔记开头 frontmatter 里加 cssclasses，
+   整篇的表格就按对应的宽度规则显示。
+   用法示例：
+     ---
+     cssclasses: tables-wide
+     ---
+   可选值：
+     tables-wide     所有表格占满可用宽度（适合宽表、多列表）
+     tables-narrow   表格收紧到正文宽度的 70%（适合两列的「名称 | 说明」表）
+     tables-center   表格水平居中
+     tables-nowrap   首列不换行（适合首列是短标签的表）
+   也可以叠加：cssclasses: tables-wide, tables-center
+   ------------------------------------ */
+
+.markdown-rendered table,
+.markdown-source-view.mod-cm6 .cm-table-widget table {
+  /* 默认占满正文宽度：所有表格左边缘对齐，视觉上整齐 */
+  width: 100%;
+}
+
+/* 宽表兜底：超出正文宽度时，容器内部横向滚动，不撑破版面 */
+.markdown-rendered .table-wrapper,
+.markdown-source-view.mod-cm6 .cm-table-widget {
+  overflow-x: auto;
+}
+
+/* 占满整行 */
+.markdown-rendered .tables-wide table,
+.markdown-source-view.mod-cm6 .tables-wide .cm-table-widget table {
+  width: 100%;
+  min-width: 100%;
+}
+
+/* 收紧到 70% */
+.markdown-rendered .tables-narrow table,
+.markdown-source-view.mod-cm6 .tables-narrow .cm-table-widget table {
+  width: 70%;
+  min-width: 0;
+}
+
+/* 居中 */
+.markdown-rendered .tables-center table,
+.markdown-source-view.mod-cm6 .tables-center .cm-table-widget table {
+  margin-inline: auto;
+}
+
+/* 首列不换行 */
+.markdown-rendered .tables-nowrap td:first-child,
+.markdown-rendered .tables-nowrap th:first-child,
+.markdown-source-view.mod-cm6 .tables-nowrap .cm-table-widget td:first-child {
+  white-space: nowrap;
 }
