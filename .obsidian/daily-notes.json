@@ -1,6 +1,6 @@
 {
-  "folder": "01-Daily",
+  "folder": "日记",
   "format": "YYYY-MM-DD",
-  "template": "90-Templates/日记模板",
+  "template": "模板/日记模板",
   "autorun": false
 }
