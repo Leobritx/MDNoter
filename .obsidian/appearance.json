@@ -1,8 +1,10 @@
 {
   "theme": "obsidian",
-  "cssTheme": "Minimal",
+  "cssTheme": "Things",
   "showRibbon": true,
   "enabledCssSnippets": [
     "vault-tweaks"
-  ]
+  ],
+  "accentColor": "#599ee8",
+  "nativeMenus": false
 }
