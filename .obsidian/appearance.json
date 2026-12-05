@@ -1,5 +1,8 @@
 {
   "theme": "obsidian",
   "cssTheme": "Minimal",
-  "showRibbon": true
+  "showRibbon": true,
+  "enabledCssSnippets": [
+    "vault-tweaks"
+  ]
 }

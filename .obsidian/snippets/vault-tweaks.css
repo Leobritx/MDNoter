@@ -1,0 +1,146 @@
+/* ==========================================================================
+   库样式片段（vault-tweaks）
+   作用：在 Minimal 主题之上做一层微调，重点解决「表格密、长文档分节不清、
+   图片太生硬」三个问题。每条都独立成块，不喜欢的直接删那一块或整行注释掉。
+   开关位置：设置 → 外观 → CSS 片段 → vault-tweaks
+   ========================================================================== */
+
+/* ---------- 1. 正文排版 ---------- */
+
+body {
+  --file-line-width: 46rem;   /* 阅读区行宽，默认偏窄，46rem 大约 100 多个字符 */
+  --p-spacing: 0.9em;         /* 段落之间的间距 */
+  --line-height-normal: 1.65; /* 行高，中文 1.6–1.7 最舒服 */
+}
+
+.markdown-rendered p {
+  line-height: var(--line-height-normal);
+}
+
+/* 列表稍微收紧一点，避免长清单看起来散 */
+.markdown-rendered li {
+  line-height: 1.55;
+  margin-block: 0.15em;
+}
+
+/* 分割线更轻，不要一横杠那么重 */
+.markdown-rendered hr {
+  border: none;
+  border-top: 1px solid var(--background-modifier-border);
+  margin: 2em 0;
+}
+
+/* ---------- 2. 标题层级 ---------- */
+
+/* H2 加下分隔线：长文档里「一、二、三」的边界一眼可见 */
+.markdown-rendered h2 {
+  border-bottom: 1px solid var(--background-modifier-border);
+  padding-bottom: 0.28em;
+  margin-top: 2em;
+}
+
+.markdown-rendered h1 {
+  margin-top: 0.6em;
+  letter-spacing: 0.4px;
+}
+
+/* H3 用左侧细线，和 H2 的横线区分开 */
+.markdown-rendered h3 {
+  padding-left: 0.55em;
+  border-left: 3px solid var(--text-accent);
+  margin-top: 1.6em;
+}
+
+/* H4–H6 只靠粗细和字号区分，不加装饰 */
+.markdown-rendered h4,
+.markdown-rendered h5,
+.markdown-rendered h6 {
+  margin-top: 1.3em;
+  color: var(--text-normal);
+}
+
+/* ---------- 3. 表格（这个库用得最多） ---------- */
+
+.markdown-rendered table,
+.markdown-source-view.mod-cm6 .cm-table-widget table {
+  font-size: 0.92em;
+  border-collapse: collapse;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+/* 单元格：收紧竖向留白，左右留够 */
+.markdown-rendered th,
+.markdown-rendered td,
+.markdown-source-view.mod-cm6 .cm-table-widget th,
+.markdown-source-view.mod-cm6 .cm-table-widget td {
+  padding: 0.42em 0.7em;
+  vertical-align: top;
+}
+
+/* 表头：浅底色 + 加粗，和正文分开 */
+.markdown-rendered th,
+.markdown-source-view.mod-cm6 .cm-table-widget th {
+  background: var(--background-secondary);
+  font-weight: 600;
+}
+
+/* 斑马纹：奇偶行浅色交替，宽表扫读不串行 */
+.markdown-rendered tbody tr:nth-child(even),
+.markdown-source-view.mod-cm6 .cm-table-widget tbody tr:nth-child(even) {
+  background: var(--background-primary-alt);
+}
+
+/* 行悬停高亮，找行的时候有反馈 */
+.markdown-rendered tbody tr:hover,
+.markdown-source-view.mod-cm6 .cm-table-widget tbody tr:hover {
+  background: var(--background-modifier-hover);
+}
+
+/* ---------- 4. 图片 ---------- */
+
+.markdown-rendered img,
+.markdown-source-view img {
+  border-radius: 6px;
+}
+
+/* 图片下面紧跟的说明行（> 引用）弱化一点，别抢主体 */
+.markdown-rendered blockquote {
+  border-left: 3px solid var(--background-modifier-border);
+  color: var(--text-muted);
+  font-size: 0.94em;
+}
+
+/* ---------- 5. 提示块 / 代码 / 标签 ---------- */
+
+.callout {
+  border-radius: 8px;
+}
+
+.markdown-rendered pre {
+  border-radius: 8px;
+}
+
+.markdown-rendered code {
+  border-radius: 4px;
+  padding: 0.1em 0.35em;
+  font-size: 0.9em;
+}
+
+.markdown-rendered .tag {
+  border-radius: 4px;
+  font-size: 0.85em;
+}
+
+/* ---------- 6. 侧栏 ---------- */
+
+/* 文件树行距略放大，中文文件夹名挤在一起不好认 */
+.nav-file-title,
+.nav-folder-title {
+  line-height: 1.7;
+}
+
+/* 当前打开的文件加一点左侧标记 */
+.nav-file-title.is-active {
+  font-weight: 600;
+}
